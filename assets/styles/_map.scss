@@ -6,14 +6,14 @@
   align-items: center;
   justify-content: flex-start;
   gap: 45px;
-  padding: 135px 0 584px;
-  background: url(../img/MAP.svg) no-repeat center bottom 48px / contain,
-    var(--gradient-bg-light);
+  padding: 135px 0 542px;
+  background: url(../img/map_new.png) no-repeat center bottom,
+    linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
 
   @include md {
     padding: 53px 0 260px;
-    background: url(../img/MAP.svg) no-repeat center bottom 24px / contain,
-      var(--gradient-bg-light);
+    background: url(../img/map_new.png) no-repeat center bottom / contain,
+      linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
   }
 
   &-description {
@@ -132,10 +132,10 @@
     text-align: center;
     text-transform: uppercase;
     color: var(--color-primary-light);
-    transition: filter 0.7s;
+    transition: text-shadow 0.7s;
 
     .counter:hover & {
-      filter: var(--filter-accent-glow);
+      text-shadow: 0px 4px 72px #f78d1e;
     }
 
     @include md {
@@ -160,7 +160,7 @@
     transition: filter 0.7s;
 
     .counter:hover & {
-      filter: var(--filter-accent-glow);
+      text-shadow: 0px 4px 72px #f78d1e;
     }
 
     @include md {

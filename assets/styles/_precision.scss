@@ -6,28 +6,20 @@
   align-items: center;
   justify-content: flex-start;
   gap: 36px;
-  padding: 91px 0 520px;
-  background: url(../img/precision_logo.svg) no-repeat center bottom 68px /
-      1210px auto,
-    var(--gradient-bg-light);
+  padding: 91px 0 68px;
+  background: var(--gradient-bg-light);
   background-blend-mode: overlay, normal;
 
   @include lt {
     padding: 54px 0 440px;
-    background: url(../img/precision_logo.svg) no-repeat center bottom 48px /
-        1024px auto,
-      var(--gradient-bg-light);
   }
 
   @include md {
     padding: 36px 0 200px;
-    background: url(../img/precision_logo.svg) no-repeat center bottom 38px /
-        376px auto,
-      var(--gradient-bg-light);
   }
 
   &-text {
-    max-width: 926px;
+    max-width: 1220px;
     margin: 0 var(--padding-inline);
     font-weight: 400;
     font-size: 20px;
@@ -40,7 +32,6 @@
     }
 
     @include xl {
-      max-width: 1200px;
       font-size: 24px;
     }
 
@@ -52,6 +43,14 @@
           margin-bottom: 18px;
         }
       }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: overlay;
+      margin-top: 57px;
     }
   }
 }

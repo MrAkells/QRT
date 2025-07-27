@@ -31,27 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
       '+=0.2'
     )
     .fromTo(
-      '.hero-energising-wrap',
-      { opacity: 0, y: 120 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.5,
-        ease: heroEase,
-      },
-      '-=0.5'
-    )
-    .fromTo(
-      '.hero-slide--main [data-image-cover]',
-      { xPercent: 0 },
-      {
-        xPercent: 101,
-        ease: coverEase,
-        duration: 1.5,
-      },
-      '<'
-    )
-    .fromTo(
       '.left',
       { scaleX: 0, x: 0 },
       {
@@ -75,39 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
       '<'
     )
     .fromTo(
-      '.hero-slide-media',
-      { scale: 1.2 },
-      {
-        scale: 1,
-        duration: 0.5,
-        ease: 'linear',
-      },
-      '-=1'
-    )
-    .fromTo(
-      '.hero-future',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 1, ease: heroEase },
-      '-=1'
-    )
-    .fromTo(
       '.hero-slide--main .hero-description',
       { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-      },
-      '-=0.5'
+      { opacity: 1, y: 0, duration: 0.5, ease: textEase },
+      '-=0.2'
     )
     .fromTo(
       '.hero-slide--main .border-btn-box',
-      { opacity: 0 },
-      {
-        opacity: 1,
-        duration: 1,
-      },
-      '-=0.5'
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.5, ease: textEase },
+      '-=0.4'
     );
 });
 

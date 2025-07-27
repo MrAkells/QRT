@@ -138,10 +138,15 @@
   &-subtitle {
     margin-bottom: 28px;
     font-weight: 700;
-    font-size: 22px;
+    font-size: 28px;
     line-height: normal;
     text-transform: uppercase;
     color: var(--color-accent);
+    text-align: left;
+
+    .service--invert & {
+      text-align: right;
+    }
 
     @include lt {
       font-size: 18px;
@@ -158,10 +163,14 @@
     }
   }
   &-text {
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 148%;
-    text-align: justify;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 177%;
+    text-align: left;
+
+    .service--invert & {
+      text-align: right;
+    }
 
     &:not(:last-child) {
       margin-bottom: 28px;

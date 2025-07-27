@@ -64,21 +64,13 @@ const runSlideTl = (swiper) => {
   }
 
   function animateNew(slide, tl) {
-    const covers = slide.querySelectorAll('[data-image-cover]');
-    covers.forEach((el) => {
-      const xValue = (el.dataset.direction || 'right') === 'left' ? -101 : 101;
-      gsap.set(el, { xPercent: 0 });
-
-      tl.to(el, { xPercent: xValue, ease: coverEase }, 0);
-    });
-
     const description = slide.querySelector('.hero-description');
     if (description) {
       tl.fromTo(
         description,
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, ease: textEase },
-        0.2
+        0
       );
     }
 
@@ -88,7 +80,7 @@ const runSlideTl = (swiper) => {
         btn,
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, ease: textEase },
-        0.4
+        0.2
       );
     }
   }
@@ -111,36 +103,12 @@ const runSlideTl = (swiper) => {
       }
     };
 
-    const cover = slide.querySelectorAll('[data-image-cover]');
-    if (cover.length) {
-      cover.forEach((el) => {
-        const direction = el.dataset.direction || 'right';
-        const xValue = direction === 'left' ? -101 : 101;
-
-        gsap.set(el, { xPercent: 0 });
-
-        gsap.to(el, {
-          xPercent: xValue,
-          duration: 1,
-          ease: 'power2.out',
-          delay: 1.25,
-        });
-      });
-    }
-
     animateEl('.hero-title');
     animateEl('.hero-description', 100, 1.75);
     animateEl('.border-btn-box', 0, 2.25);
   }
 
   function animateBetween(slide, tl) {
-    const covers = slide.querySelectorAll('[data-image-cover]');
-    covers.forEach((el) => {
-      const xValue = (el.dataset.direction || 'right') === 'left' ? -101 : 101;
-      gsap.set(el, { xPercent: 0 });
-      tl.to(el, { xPercent: xValue, ease: coverEase, duration: 1 }, 0);
-    });
-
     const description = slide.querySelector('.hero-description');
     if (description) {
       tl.fromTo(
@@ -175,22 +143,18 @@ const runSlideTl = (swiper) => {
   function animateMainOne(slide, tl) {
     const heroEase = CustomEase.create('coverEase', '0.86, 0, 0.07, 1');
 
-    const covers = slide.querySelectorAll('[data-image-cover]');
-    gsap.set(covers, { xPercent: 0 });
-
-    tl.to(covers, { xPercent: 101, ease: coverEase, duration: 1.5 })
-      .fromTo(
-        slide.querySelector('.left'),
-        { scaleX: 0, x: 0 },
-        {
-          scaleX: 1,
-          x: -25,
-          duration: 2,
-          ease: heroEase,
-          transformOrigin: 'right center',
-        },
-        '-=1'
-      )
+    tl.fromTo(
+      slide.querySelector('.left'),
+      { scaleX: 0, x: 0 },
+      {
+        scaleX: 1,
+        x: -25,
+        duration: 2,
+        ease: heroEase,
+        transformOrigin: 'right center',
+      },
+      '-=1'
+    )
       .fromTo(
         slide.querySelector('.right'),
         { scaleX: 0 },
@@ -225,29 +189,18 @@ const runSlideTl = (swiper) => {
   function animateMainTwo(slide, tl) {
     const heroEase = CustomEase.create('coverEase', '0.86, 0, 0.07, 1');
 
-    const coversAccent = slide.querySelectorAll(
-      '.accent-color [data-image-cover]'
-    );
-    const coversLight = slide.querySelectorAll(
-      '.light-color [data-image-cover]'
-    );
-
-    gsap.set([...coversAccent, ...coversLight], { xPercent: 0 });
-
-    tl.to(coversAccent, { xPercent: 101, ease: coverEase, duration: 1 })
-      .to(coversLight, { xPercent: 101, ease: coverEase, duration: 1 })
-      .fromTo(
-        slide.querySelector('.left'),
-        { scaleX: 0, x: 0 },
-        {
-          scaleX: 1,
-          x: -25,
-          duration: 2,
-          ease: heroEase,
-          transformOrigin: 'right center',
-        },
-        '-=1'
-      )
+    tl.fromTo(
+      slide.querySelector('.left'),
+      { scaleX: 0, x: 0 },
+      {
+        scaleX: 1,
+        x: -25,
+        duration: 2,
+        ease: heroEase,
+        transformOrigin: 'right center',
+      },
+      '-=1'
+    )
       .fromTo(
         slide.querySelector('.right'),
         { scaleX: 0 },
@@ -263,13 +216,13 @@ const runSlideTl = (swiper) => {
         slide.querySelector('.hero-description'),
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 0.5, ease: textEase },
-        '-=0.5'
+        '-=0.2'
       )
       .fromTo(
         slide.querySelector('.border-btn-box'),
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 0.5, ease: textEase },
-        '-=0.5'
+        '-=0.4'
       );
   }
 
@@ -287,16 +240,6 @@ const runSlideTl = (swiper) => {
       },
       '-=0.5'
     )
-      .fromTo(
-        slide.querySelector('.hero-slide--main [data-image-cover]'),
-        { xPercent: 0 },
-        {
-          xPercent: 101,
-          ease: coverEase,
-          duration: 1.5,
-        },
-        '<'
-      )
       .fromTo(
         slide.querySelector('.left'),
         { scaleX: 0, x: 0 },
@@ -422,7 +365,7 @@ const initHeroSlider = () => {
   });
 
   swiper.on('slideChange', () => {
-    if (swiper.realIndex > 2) {
+    if (swiper.realIndex > 0) {
       heroSlider.classList.add('not-first-slide');
     } else {
       heroSlider.classList.remove('not-first-slide');
