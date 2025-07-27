@@ -311,7 +311,7 @@ const initHeroSlider = () => {
 
   const swiper = new Swiper(heroSlider, {
     spaceBetween: 0,
-    speed: 1500,
+    speed: 1000,
     watchSlidesProgress: true,
     navigation: {
       nextEl: '.hero-button--next',
@@ -516,7 +516,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initProjectsSlider('.swiper--left');
   initProjectsSlider('.swiper--right', true);
-  initProjectsSlider('.swiper--left-2');
 
   handleLightbox();
 });
