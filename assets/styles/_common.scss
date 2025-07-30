@@ -116,11 +116,11 @@ button {
     font-size: 110px;
   }
   @include md {
-    font-size: clamp(2.25rem, 1rem + 5.3333vw, 5rem);
+    font-size: 36px;
   }
 
   @include xs {
-    padding: 0 var(--padding-inline);
+    padding: 0 10px;
   }
 
   &-wrapper {
@@ -384,37 +384,39 @@ button {
   }
 }
 
-.custom-cursor {
-  position: fixed;
-  top: 50%;
-  left: -100px;
-  transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  box-sizing: border-box;
-  z-index: 9999;
-  transition-property: width, height, background;
-  transition-duration: 0.5s;
-  transition-timing-function: cubic-bezier(0.2, 0.96, 0.34, 1);
-  border-radius: 50%;
-  background: var(--color-accent);
-  overflow: hidden;
+@media (hover: hover) {
+  .custom-cursor {
+    position: fixed;
+    top: 50%;
+    left: -100px;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    box-sizing: border-box;
+    z-index: 9999;
+    transition-property: width, height, background;
+    transition-duration: 0.5s;
+    transition-timing-function: cubic-bezier(0.2, 0.96, 0.34, 1);
+    border-radius: 50%;
+    background: var(--color-accent);
+    overflow: hidden;
 
-  &--on-accent {
-    background: var(--color-bg-dark);
+    &--on-accent {
+      background: var(--color-bg-dark);
+    }
   }
-}
 
-.custom-cursor.hover {
-  width: 65px;
-  height: 65px;
-  background: rgb(247 141 30 / 15%);
-  box-shadow: 0 0 30px rgb(247 141 30 / 80%);
+  .custom-cursor.hover {
+    width: 65px;
+    height: 65px;
+    background: rgb(247 141 30 / 15%);
+    box-shadow: 0 0 30px rgb(247 141 30 / 80%);
 
-  &--on-accent {
-    background: var(--color-bg-dark);
-    box-shadow: 0 0 30px var(--color-bg-dark);
+    &--on-accent {
+      background: var(--color-bg-dark);
+      box-shadow: 0 0 30px var(--color-bg-dark);
+    }
   }
 }
 

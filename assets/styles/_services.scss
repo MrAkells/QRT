@@ -144,10 +144,6 @@
     color: var(--color-accent);
     text-align: left;
 
-    .service--invert & {
-      text-align: right;
-    }
-
     @include lt {
       font-size: 18px;
     }
@@ -168,10 +164,6 @@
     line-height: 177%;
     text-align: left;
 
-    .service--invert & {
-      text-align: right;
-    }
-
     &:not(:last-child) {
       margin-bottom: 28px;
     }
@@ -183,6 +175,7 @@
     @include md {
       max-width: 600px;
       margin: 0 auto;
+      text-align: center;
     }
 
     @include xl {
@@ -243,8 +236,6 @@
 
       img {
         transform: scale(1.05);
-
-        filter: grayscale(0%) brightness(1);
       }
     }
 
@@ -303,10 +294,6 @@
       object-fit: cover;
       transition: transform 0.5s, filter 0.5s;
       filter: grayscale(100%) brightness(0.7);
-
-      @include md {
-        filter: grayscale(0) brightness(0.9);
-      }
     }
   }
 }

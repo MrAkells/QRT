@@ -13,6 +13,11 @@
     gap: 48px;
   }
 
+  @include xs {
+    padding: 63px 0 183px;
+    gap: 10px;
+  }
+
   &-text {
     font-weight: 500;
     font-size: 20px;
@@ -43,6 +48,10 @@
 
     @include md {
       margin-top: 0;
+    }
+
+    @include xs {
+      margin-top: 30px;
     }
   }
 }

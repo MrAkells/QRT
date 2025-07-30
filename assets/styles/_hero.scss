@@ -33,6 +33,19 @@
 
       .hero-slide--main & {
         background: transparent;
+
+        @include md {
+          background: linear-gradient(
+            180deg,
+            transparent 40%,
+            #171919 60%,
+            #171919 100%
+          );
+        }
+
+        @include xs {
+          background: transparent;
+        }
       }
 
       @include md {
@@ -88,6 +101,12 @@
 
       @include md {
         height: 70%;
+      }
+
+      .hero-slide--main & {
+        @include xs {
+          height: 100%;
+        }
       }
     }
 

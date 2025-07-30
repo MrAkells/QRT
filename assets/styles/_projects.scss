@@ -49,6 +49,7 @@
   .swiper {
     width: 100%;
   }
+
   &-list {
     list-style: none;
     width: 100%;
@@ -83,6 +84,10 @@
     @include md {
       font-size: 24px;
     }
+
+    @include xs {
+      display: none;
+    }
   }
 
   .swiper-wrapper {
@@ -97,6 +102,10 @@
   border-radius: 4px;
   overflow: hidden;
   transition: filter 0.5s;
+
+  @include xs {
+    aspect-ratio: 188/200;
+  }
 
   &::before {
     content: '';

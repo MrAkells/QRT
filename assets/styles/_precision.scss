@@ -11,11 +11,11 @@
   background-blend-mode: overlay, normal;
 
   @include lt {
-    padding: 54px 0 440px;
+    padding: 54px 0;
   }
 
   @include md {
-    padding: 36px 0 200px;
+    padding: 36px 0;
   }
 
   &-text {
