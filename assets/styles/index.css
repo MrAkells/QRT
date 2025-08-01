@@ -454,6 +454,12 @@ button {
   width: 80%;
   height: 80%;
 }
+@media (max-width: 576px) {
+  .lightbox-image-wrap {
+    width: 90%;
+    height: 90%;
+  }
+}
 
 #lightbox-overlay img {
   position: absolute;
@@ -1257,6 +1263,9 @@ button {
   text-transform: uppercase;
   color: var(--color-primary-light);
 }
+.hero-description span {
+  color: var(--color-accent);
+}
 @media (max-width: 1024px) {
   .hero-description {
     color: #9a9da2;
@@ -1271,8 +1280,11 @@ button {
   }
 }
 .hero-slide--main .hero-description {
-  font-weight: 500;
+  font-weight: 700;
   font-size: 22px;
+  line-height: 145%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 @media (max-width: 1024px) {
   .hero-slide--main .hero-description {
@@ -1543,6 +1555,11 @@ button {
   color: var(--color-primary-light);
   z-index: 1;
 }
+@media (max-width: 576px) {
+  #uav .service-title, #licence .service-title {
+    transform: translate(-50%, 0);
+  }
+}
 @media (max-width: 1200px) {
   .service-title {
     font-size: 44px;
@@ -1710,7 +1727,7 @@ button {
   -o-object-fit: cover;
      object-fit: cover;
   transition: transform 0.5s, filter 0.5s;
-  filter: grayscale(100%) brightness(0.7);
+  filter: grayscale(100%);
 }
 
 .map {
@@ -2128,6 +2145,14 @@ button {
 .projects-wrapper {
   position: relative;
 }
+.projects-wrapper .swiper-pagination-bullet {
+  background: var(--color-primary-light);
+  opacity: 0.5;
+}
+.projects-wrapper .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: var(--color-accent);
+}
 .projects-name {
   position: absolute;
   top: 0;
@@ -2168,7 +2193,7 @@ button {
 }
 @media (max-width: 576px) {
   .project {
-    aspect-ratio: 188/200;
+    aspect-ratio: 188/140;
   }
 }
 .project::before {
@@ -2181,12 +2206,14 @@ button {
   z-index: 2;
   transition: opacity 0.5s;
 }
-.project:hover::before {
-  opacity: 1;
-}
-.project:hover img {
-  filter: none;
-  transform: scale(1.2);
+@media (hover: hover) {
+  .project:hover::before {
+    opacity: 1;
+  }
+  .project:hover img {
+    filter: none;
+    transform: scale(1.2);
+  }
 }
 .project img {
   position: absolute;

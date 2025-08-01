@@ -117,6 +117,13 @@
     color: var(--color-primary-light);
     z-index: 1;
 
+    #uav &,
+    #licence & {
+      @include xs {
+        transform: translate(-50%, 0);
+      }
+    }
+
     @include lt {
       font-size: 44px;
     }
@@ -293,7 +300,7 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.5s, filter 0.5s;
-      filter: grayscale(100%) brightness(0.7);
+      filter: grayscale(100%);
     }
   }
 }

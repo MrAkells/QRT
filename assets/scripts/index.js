@@ -474,12 +474,23 @@ const initProjectsSlider = (selector, reverse = false) => {
       reverseDirection: reverse,
       pauseOnMouseEnter: true,
     },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: false,
+      enabled: false,
+    },
     breakpoints: {
       0: {
-        slidesPerView: 1.5,
+        autoplay: false,
+        speed: 50,
+        slidesPerView: 1,
+        pagination: { enabled: true },
       },
       576: {
+        autoplay: true,
+        speed: 12000,
         slidesPerView: 2,
+        pagination: { enabled: false },
       },
       1200: {
         slidesPerView: 3,

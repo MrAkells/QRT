@@ -433,6 +433,11 @@ button {
   position: relative;
   width: 80%;
   height: 80%;
+
+  @include xs {
+    width: 90%;
+    height: 90%;
+  }
 }
 #lightbox-overlay img {
   position: absolute;

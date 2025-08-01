@@ -398,6 +398,10 @@
     text-transform: uppercase;
     color: var(--color-primary-light);
 
+    span {
+      color: var(--color-accent);
+    }
+
     @include md {
       color: #9a9da2;
       margin-bottom: 38px;
@@ -410,8 +414,11 @@
     }
 
     .hero-slide--main & {
-      font-weight: 500;
+      font-weight: 700;
       font-size: 22px;
+      line-height: 145%;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
 
       @include md {
         font-size: 16px;
