@@ -39,11 +39,6 @@
       margin: 30px var(--padding-inline) 0;
       font-size: 14px;
     }
-
-    @include xl {
-      max-width: 1200px;
-      font-size: 32px;
-    }
   }
 
   .swiper {

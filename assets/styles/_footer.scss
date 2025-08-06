@@ -53,10 +53,6 @@
       text-align: center;
       font-size: 36px;
     }
-
-    @include xl {
-      font-size: 54px;
-    }
   }
 
   &-location-wrap {
@@ -127,9 +123,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     }
 
-    @include xl {
-      font-size: 24px;
-    }
   }
 
   &-contacts {
@@ -152,10 +145,6 @@
 
       @include sm {
         display: none;
-      }
-
-      @include xl {
-        font-size: 32px;
       }
     }
 
@@ -213,9 +202,6 @@
         gap: 14px;
       }
 
-      @include xl {
-        font-size: 24px;
-      }
     }
   }
 

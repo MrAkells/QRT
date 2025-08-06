@@ -290,10 +290,6 @@
       font-size: clamp(3rem, 1.6277rem + 5.8552vw, 5.375rem);
     }
 
-    @include xl {
-      font-size: 114px;
-    }
-
     .hero-slide--main & {
       font-size: 0px;
 
@@ -332,26 +328,14 @@
         display: none;
       }
 
-      @include xl {
-        width: 544px;
-        height: 26px;
-      }
     }
 
     &::before {
       right: calc(100% + 28px);
-
-      @include xl {
-        right: calc(100% + 36px);
-      }
     }
     &::after {
       left: calc(100% + 28px);
       transform: translate(0, -50%) rotate(180deg);
-
-      @include xl {
-        left: calc(100% + 36px);
-      }
     }
 
     &-wrapper {
@@ -426,9 +410,6 @@
         margin-bottom: 10px;
       }
 
-      @include xl {
-        font-size: 28px;
-      }
     }
   }
 

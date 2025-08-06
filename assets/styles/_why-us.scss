@@ -29,10 +29,6 @@
       font-size: 14px;
       padding: 0 var(--padding-inline);
     }
-
-    @include xl {
-      font-size: 26px;
-    }
   }
 
   &-list {

@@ -112,9 +112,6 @@ button {
     color: var(--color-accent);
   }
 
-  @include xl {
-    font-size: 110px;
-  }
   @include md {
     font-size: 36px;
   }
@@ -161,11 +158,6 @@ button {
 
     .hero-slide--main & {
       display: none;
-    }
-
-    @include xl {
-      width: 480px;
-      height: 8px;
     }
 
     @include md {
