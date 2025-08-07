@@ -998,9 +998,9 @@ button {
 }
 @media (max-width: 1024px) {
   .hero-slide--main .hero-slide-inner {
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
-    padding: 0 var(--padding-inline);
+    padding: 0 var(--padding-inline) 140px;
   }
 }
 .hero-slide--main .border-btn-box {
@@ -1215,8 +1215,13 @@ button {
   color: var(--color-accent);
 }
 @media (max-width: 1024px) {
+  .hero-description span {
+    color: var(--color-text);
+  }
+}
+@media (max-width: 1024px) {
   .hero-description {
-    color: #9a9da2;
+    color: var(--color-text);
     margin-bottom: 38px;
     font-size: 16px;
   }
@@ -1238,7 +1243,7 @@ button {
   .hero-slide--main .hero-description {
     font-size: 16px;
     line-height: normal;
-    margin-bottom: 10px;
+    margin-bottom: 38px;
   }
 }
 .hero-button {
