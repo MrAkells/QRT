@@ -26,6 +26,35 @@ const initBurgerMenu = () => {
   navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 };
 
+function setSectionHeightVar(selector, desktopBreakpoint = 1024) {
+  const sections = document.querySelectorAll(selector);
+  const orientation = { current: screen.orientation?.type || null };
+
+  function updateHeight() {
+    sections.forEach((section) => {
+      section.style.setProperty('--vh', '');
+
+      const isDesktop = window.innerWidth > desktopBreakpoint;
+      const height = isDesktop
+        ? window.innerHeight
+        : Math.max(section.getBoundingClientRect().height, window.innerHeight);
+
+      section.style.setProperty('--vh', `${height}px`);
+    });
+  }
+
+  function handleResize() {
+    const currentOrientation = screen.orientation?.type || null;
+    if (currentOrientation !== orientation.current) {
+      orientation.current = currentOrientation;
+      updateHeight();
+    }
+  }
+
+  updateHeight();
+  window.addEventListener('resize', handleResize);
+}
+
 const coverEase = CustomEase.create('coverEase', '0.86, 0, 0.07, 1');
 const textEase = CustomEase.create('textEase', '0.77, 0, 0.175, 1');
 
@@ -529,4 +558,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectsSlider('.swiper--right', true);
 
   handleLightbox();
+
+  setSectionHeightVar('.hero');
 });

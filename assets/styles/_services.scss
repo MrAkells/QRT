@@ -12,7 +12,7 @@
   }
 
   @include md {
-    padding: 42px 0 32px;
+    padding: 42px 0;
   }
 
   &-wrapper {
@@ -22,7 +22,7 @@
     width: 100%;
 
     @include md {
-      margin: 50px 0;
+      margin: 50px 0 42px;
       width: 100%;
     }
 
