@@ -1,3 +1,10 @@
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(CustomEase);
+
+const heroTimeline = gsap.timeline();
+
+const heroEase = CustomEase.create('coverEase', '0.86, 0, 0.07, 1');
+
 // ============================
 // Service Image Highlight on Scroll (Mobile)
 // ============================
@@ -56,7 +63,6 @@ const initBurgerMenu = () => {
 
 const handleCustomCursor = () => {
   const cursor = document.querySelector('.custom-cursor');
-  console.log(cursor);
   if (!cursor) return;
 
   const hoverTargets = document.querySelectorAll('a, button, .cursor-hover');
@@ -92,7 +98,77 @@ const handleCustomCursor = () => {
   }
 };
 
+// ============================
+// Page transitions
+// ============================
+function initPageTransitions() {
+  const preloader = document.querySelector('.preloader');
+  const cover = document.querySelector('.preloader-cover');
+  if (!preloader || !cover) return;
+
+  const heroEase = 'power2.out';
+
+  document.querySelectorAll('a[href]').forEach((link) => {
+    const url = link.getAttribute('href');
+
+    if (
+      !url ||
+      url.startsWith('#') ||
+      link.target === '_blank' ||
+      url.startsWith('http')
+    )
+      return;
+
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      preloader.style.display = 'flex';
+      gsap.set(preloader, { xPercent: -101 });
+      gsap.set(cover, { xPercent: -101 });
+
+      const tl = gsap.timeline({
+        defaults: { ease: heroEase },
+      });
+
+      tl.to(cover, {
+        xPercent: 0,
+        duration: 1,
+      }).to(
+        preloader,
+        {
+          xPercent: 0,
+          duration: 0.7,
+          onComplete: () => {
+            window.location.href = url;
+          },
+        },
+        '-=0.7'
+      );
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  heroTimeline
+    .to('.preloader-cover', {
+      xPercent: 101,
+      duration: 1.5,
+      ease: 'linear',
+    })
+    .to(
+      '.preloader',
+      {
+        xPercent: 101,
+        duration: 1,
+        ease: heroEase,
+        onComplete: () => {
+          document.querySelector('.preloader').style.display = 'none';
+        },
+      },
+      '+=0.2'
+    );
+
   initBurgerMenu();
   handleCustomCursor();
+  initPageTransitions();
 });

@@ -7,12 +7,12 @@
   justify-content: flex-start;
   gap: 45px;
   padding: 135px 0 542px;
-  background: url(../img/map_new.png) no-repeat center bottom,
+  background: url(../../img/map_new.png) no-repeat center bottom,
     linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
 
   @include md {
     padding: 53px 0 260px;
-    background: url(../img/map_new.png) no-repeat center bottom / contain,
+    background: url(../../img/map_new.png) no-repeat center bottom / contain,
       linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
   }
 

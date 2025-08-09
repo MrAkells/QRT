@@ -49,7 +49,7 @@
   --color-bg-dark: #282928;
   --color-bg-light: #e7e9e8;
   --color-bg-light-m: #D0D8D8;
-  --gradient-bg-light: url(../img/noise.png),
+  --gradient-bg-light: url(../../img/noise.png),
     linear-gradient(128.58deg, #e7e9e8 1.23%, #9a9da2 128.79%);
   --font-family: "Barlow", Arial, Helvetica, system-ui, sans-serif;
   --padding-inline: 8.5vw;
@@ -182,7 +182,7 @@ button {
   display: block;
   width: 303px;
   height: 6px;
-  background: url(../img/section-title-element.svg) no-repeat center/contain;
+  background: url(../../img/section-title-element.svg) no-repeat center/contain;
 }
 .hero-slide--main .title-dots::before, .hero-slide--main .title-dots::after {
   display: none;
@@ -542,7 +542,7 @@ button {
   .header-nav {
     position: fixed;
     inset: 0;
-    background: #222222 url(../img/noise.png);
+    background: #222222 url(../../img/noise.png);
     width: 100vw;
     height: 100svh;
     transform: translate(100vw, 0);
@@ -603,6 +603,9 @@ button {
   text-transform: uppercase;
   color: var(--color-accent);
   transition: color 0.3s;
+}
+.header--service .header-nav-link {
+  color: var(--color-primary-light);
 }
 .header-nav-link:hover {
   color: var(--color-primary-light);
@@ -1159,7 +1162,7 @@ button {
   display: block;
   width: 408px;
   height: 20px;
-  background: url(../img/main-title-element.svg) no-repeat center/contain;
+  background: url(../../img/main-title-element.svg) no-repeat center/contain;
 }
 .hero-slide--main .hero-title::before, .hero-slide--main .hero-title::after {
   display: none;
@@ -1675,12 +1678,12 @@ button {
   justify-content: flex-start;
   gap: 45px;
   padding: 135px 0 542px;
-  background: url(../img/map_new.png) no-repeat center bottom, linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
+  background: url(../../img/map_new.png) no-repeat center bottom, linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
 }
 @media (max-width: 1024px) {
   .map {
     padding: 53px 0 260px;
-    background: url(../img/map_new.png) no-repeat center bottom/contain, linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
+    background: url(../../img/map_new.png) no-repeat center bottom/contain, linear-gradient(137deg, #e7e9e8 0%, #c7cbd2 100%);
   }
 }
 .map-description {
@@ -1919,7 +1922,7 @@ button {
   justify-content: center;
   min-height: 292px;
   border-radius: 4px;
-  background: url(../img/noise.png), linear-gradient(244.75deg, #2f2f2f -36.13%, #505353 97.37%);
+  background: url(../../img/noise.png), linear-gradient(244.75deg, #2f2f2f -36.13%, #505353 97.37%);
   box-shadow: inset 84px -198px 235px 0 rgba(0, 0, 0, 0.25);
   transition: box-shadow 0.7s;
   overflow: hidden;

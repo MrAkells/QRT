@@ -89,7 +89,7 @@
     @include sm {
       position: fixed;
       inset: 0;
-      background: #222222 url(../img/noise.png);
+      background: #222222 url(../../img/noise.png);
       width: 100vw;
       height: 100svh;
       transform: translate(100vw, 0);
@@ -148,6 +148,10 @@
       text-transform: uppercase;
       color: var(--color-accent);
       transition: color 0.3s;
+
+      .header--service & {
+        color: var(--color-primary-light);
+      }
 
       &:hover {
         color: var(--color-primary-light);

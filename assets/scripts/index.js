@@ -55,6 +55,56 @@ function setSectionHeightVar(selector, desktopBreakpoint = 1024) {
   window.addEventListener('resize', handleResize);
 }
 
+// ============================
+// Page transitions
+// ============================
+function initPageTransitions() {
+  const preloader = document.querySelector('.preloader');
+  const cover = document.querySelector('.preloader-cover');
+  if (!preloader || !cover) return;
+
+  const heroEase = 'power2.out';
+
+  document.querySelectorAll('a[href]').forEach((link) => {
+    const url = link.getAttribute('href');
+
+    if (
+      !url ||
+      url.startsWith('#') ||
+      link.target === '_blank' ||
+      url.startsWith('http')
+    )
+      return;
+
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      preloader.style.display = 'flex';
+      gsap.set(preloader, { xPercent: -101 });
+      gsap.set(cover, { xPercent: -101 });
+
+      const tl = gsap.timeline({
+        defaults: { ease: heroEase },
+      });
+
+      tl.to(cover, {
+        xPercent: 0,
+        duration: 1,
+      }).to(
+        preloader,
+        {
+          xPercent: 0,
+          duration: 0.7,
+          onComplete: () => {
+            window.location.href = url;
+          },
+        },
+        '-=0.7'
+      );
+    });
+  });
+}
+
 const coverEase = CustomEase.create('coverEase', '0.86, 0, 0.07, 1');
 const textEase = CustomEase.create('textEase', '0.77, 0, 0.175, 1');
 
@@ -440,7 +490,6 @@ const initClientsSlider = () => {
 
 const handleCustomCursor = () => {
   const cursor = document.querySelector('.custom-cursor');
-  console.log(cursor);
   if (!cursor) return;
 
   const hoverTargets = document.querySelectorAll('a, button, .cursor-hover');
@@ -565,4 +614,6 @@ document.addEventListener('DOMContentLoaded', () => {
   handleLightbox();
 
   setSectionHeightVar('.hero');
+
+  initPageTransitions();
 });
