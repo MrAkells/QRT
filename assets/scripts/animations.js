@@ -179,3 +179,30 @@ function revealImage(containerSelector) {
 revealImage('.service-image');
 revealImage('.project-img');
 revealImage('.section-title-wrapper');
+
+// ============================
+// Service Image Highlight on Scroll (Mobile)
+// ============================
+function highlightImageOnScroll(triggerSelector, targetSelector) {
+  const triggers = gsap.utils.toArray(triggerSelector);
+
+  triggers.forEach((trigger, i) => {
+    const target = document.querySelectorAll(targetSelector)[i];
+    if (!target) return;
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: trigger,
+        start: 'top 80%',
+        once: true,
+        onEnter: () => {
+          if (window.innerWidth <= 768) {
+            target.classList.add('service-image--highlight');
+          }
+        },
+      },
+    });
+  });
+}
+
+highlightImageOnScroll('.service-text-wrap', '.service-image');

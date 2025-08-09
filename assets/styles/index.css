@@ -1599,6 +1599,9 @@ button {
   transition: opacity 0.5s;
   z-index: 1;
 }
+.service-image--highlight::before {
+  opacity: 1;
+}
 @media (hover: hover) {
   .service-image:hover::before {
     opacity: 1;
