@@ -440,10 +440,11 @@ const initClientsSlider = () => {
 
 const handleCustomCursor = () => {
   const cursor = document.querySelector('.custom-cursor');
+  console.log(cursor);
   if (!cursor) return;
 
   const hoverTargets = document.querySelectorAll('a, button, .cursor-hover');
-  const specialSection = document.querySelector('.contacts');
+  const specialSection = document.querySelectorAll('#contacts');
 
   const moveCursor = (e) => {
     cursor.style.top = `${e.clientY}px`;
@@ -460,12 +461,14 @@ const handleCustomCursor = () => {
     el.addEventListener('mouseleave', removeHover);
   });
 
-  if (specialSection) {
-    specialSection.addEventListener('mouseenter', () => {
-      cursor.classList.add('custom-cursor--on-accent');
-    });
-    specialSection.addEventListener('mouseleave', () => {
-      cursor.classList.remove('custom-cursor--on-accent');
+  if (specialSection.length) {
+    specialSection.forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        cursor.classList.add('custom-cursor--on-accent');
+      });
+      item.addEventListener('mouseleave', () => {
+        cursor.classList.remove('custom-cursor--on-accent');
+      });
     });
   }
 };
@@ -534,6 +537,8 @@ const initProjectsSlider = (selector, reverse = false) => {
 const handleLightbox = () => {
   const overlay = document.getElementById('lightbox-overlay');
   const overlayImg = document.getElementById('lightbox-image');
+
+  if (!overlay) return;
 
   document.querySelectorAll('[data-lightbox-trigger]').forEach((img) => {
     img.addEventListener('click', () => {

@@ -11,9 +11,11 @@
   --color-primary-light: #ffffff;
   --color-primary-dark: #2b2f2f;
   --color-text: #c5c5c5;
+  --color-text-dark: #505353;
   --color-accent: #f78d1e;
   --color-bg-dark: #282928;
   --color-bg-light: #e7e9e8;
+  --color-bg-light-m: #D0D8D8;
   --gradient-bg-light: url(../img/noise.png),
     linear-gradient(128.58deg, #e7e9e8 1.23%, #9a9da2 128.79%);
   --font-family: 'Barlow', Arial, Helvetica, system-ui, sans-serif;
@@ -405,9 +407,9 @@ button {
     background: rgb(247 141 30 / 15%);
     box-shadow: 0 0 30px rgb(247 141 30 / 80%);
 
-    &--on-accent {
-      background: var(--color-bg-dark);
-      box-shadow: 0 0 30px var(--color-bg-dark);
+    &.custom-cursor--on-accent {
+      background: rgb(231 233 232 / 15%);
+      box-shadow: 0 0 30px rgb(231 233 232 / 80%);
     }
   }
 }

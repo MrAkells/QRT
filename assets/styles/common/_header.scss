@@ -5,6 +5,13 @@
   inset: 0 0 auto;
   z-index: 10;
 
+  &--service {
+    @include md {
+      background: linear-gradient(rgba(0, 0, 0, 0.8), transparent);
+      background: var(--color-bg-dark);
+    }
+  }
+
   h1 {
     font-size: 0;
   }
