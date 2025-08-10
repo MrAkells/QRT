@@ -940,11 +940,6 @@ button {
 .hero-slide:hover .hero-slide-image {
   scale: 1.05;
 }
-@media (max-width: 1024px) {
-  .hero-slide-image {
-    height: 70%;
-  }
-}
 .hero-slide-media {
   display: block;
   position: absolute;

@@ -83,10 +83,6 @@
       .hero-slide:hover & {
         scale: 1.05;
       }
-
-      @include md {
-        height: 70%;
-      }
     }
 
     &-media {
