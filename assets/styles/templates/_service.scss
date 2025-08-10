@@ -1,6 +1,35 @@
 @import '../common/mixins';
 
 /* sections */
+.title {
+  padding: 50px 0;
+  background: url(../../img/templates/title-bg.webp) no-repeat center / cover;
+
+  &-container {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-name {
+    font-weight: 800;
+    font-size: 80px;
+    line-height: 99%;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-primary-light);
+
+    span {
+      color: var(--color-accent);
+    }
+  }
+
+  @include md {
+    display: none;
+  }
+}
+
 .hero {
   background: var(--color-bg-light-m);
 
@@ -332,7 +361,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 180px;
-    min-height: 546px;
+    min-height: 326px;
     padding: 40px var(--padding-inline);
 
     @include md {
