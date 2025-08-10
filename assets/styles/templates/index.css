@@ -48,7 +48,7 @@
   --color-accent: #f78d1e;
   --color-bg-dark: #282928;
   --color-bg-light: #e7e9e8;
-  --color-bg-light-m: #D0D8D8;
+  --color-bg-light-m: #d0d8d8;
   --gradient-bg-light: url(../../img/noise.png),
     linear-gradient(128.58deg, #e7e9e8 1.23%, #9a9da2 128.79%);
   --font-family: "Barlow", Arial, Helvetica, system-ui, sans-serif;
@@ -144,9 +144,15 @@ button {
 .section-title span {
   color: var(--color-accent);
 }
+@media (max-width: 576px) {
+  .section-title span {
+    display: block;
+  }
+}
 @media (max-width: 1024px) {
   .section-title {
-    font-size: 36px;
+    font-size: 48px;
+    line-height: 105%;
   }
 }
 @media (max-width: 576px) {

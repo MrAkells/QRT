@@ -115,7 +115,6 @@
     bottom: 76px;
     left: 50%;
     transform: translate(-50%, 0);
-    margin-bottom: 20px;
     font-weight: 700;
     font-size: 64px;
     line-height: 97%;
@@ -227,6 +226,11 @@
 
     &--highlight::before {
       opacity: 1;
+      background: linear-gradient(
+        136.99deg,
+        #f78d1e 24.32%,
+        rgba(255, 255, 255, 0) 215.32%
+      );
     }
 
     @media (hover: hover) {
