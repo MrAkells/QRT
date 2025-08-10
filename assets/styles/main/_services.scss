@@ -4,8 +4,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: #303232 url(../../img/noise.png);
 
-  padding: 146px 0;
+  padding: 132px 0 0;
 
   @include lt {
     padding: 106px 0;
@@ -16,14 +17,23 @@
   }
 
   &-wrapper {
-    margin: 122px 0 132px;
+    margin: 132px 0 0;
     list-style: none;
-    background: #212121;
     width: 100%;
+
+    li:nth-child(odd) {
+      background: #212121;
+
+      @include md {
+        background: #303232;
+      }
+    }
+    li:nth-child(even) {
+      background: #303232;
+    }
 
     @include md {
       margin: 50px 0 42px;
-      width: 100%;
     }
 
     @include xs {
@@ -32,20 +42,23 @@
   }
 
   &-text {
-    margin: 0 var(--padding-inline);
+    padding: 162px var(--padding-inline);
     font-weight: 500;
     font-size: 24px;
     line-height: 176%;
     text-align: center;
     text-transform: uppercase;
     color: var(--color-accent);
+    background: #212121 url(../../img/noise.png);
 
     @include lt {
       font-size: 20px;
     }
 
     @include md {
+      padding: 0 var(--padding-inline);
       font-size: 14px;
+      background: transparent;
     }
   }
 }
@@ -58,7 +71,7 @@
   max-width: 1440px;
   min-height: 586px;
   margin: 0 auto;
-  padding-bottom: 12px;
+  padding: 88px 122px;
 
   @include md {
     display: flex;
@@ -68,38 +81,16 @@
     flex-direction: column-reverse;
   }
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    display: block;
-    height: 12px;
-    z-index: 3;
-    background: linear-gradient(
-      90deg,
-      #ff8200 0%,
-      #6b4c2c 32.06%,
-      #ffffff 69.7%,
-      #ff8200 100%
-    );
-    transition: background-color 0.7s;
-    opacity: 0.76;
-
-    @include md {
-      display: none;
-    }
-  }
-
   &-text-wrap {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 100%;
-    padding: 100px 80px 100px 122px;
+    padding: 0 80px 0 0;
 
     .service--invert & {
-      padding: 100px 122px 100px 80px;
+      padding: 0 0 0 80px;
       @include md {
         padding: 0;
       }
@@ -121,17 +112,17 @@
   }
   &-title {
     position: absolute;
-    top: 50%;
+    bottom: 76px;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, 0);
     margin-bottom: 20px;
     font-weight: 700;
-    font-size: 84px;
+    font-size: 64px;
     line-height: 97%;
     text-transform: uppercase;
     text-align: center;
     color: var(--color-primary-light);
-    z-index: 1;
+    z-index: 10;
 
     #uav &,
     #licence & {
@@ -146,18 +137,22 @@
 
     @include md {
       font-size: 34px;
+      bottom: 46px;
 
       span {
         color: var(--color-accent);
       }
     }
+
+    @include xs {
+      bottom: 26px;
+    }
   }
 
   &-subtitle {
-    margin-bottom: 28px;
-    font-weight: 700;
-    font-size: 38px;
-    line-height: normal;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 114%;
     text-transform: uppercase;
     color: var(--color-accent);
     text-align: left;
@@ -194,7 +189,8 @@
   }
 
   &-image {
-    flex-shrink: 0;
+    width: 100%;
+    aspect-ratio: 598/422;
     position: relative;
     overflow: hidden;
 
@@ -222,15 +218,12 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        221deg,
-        rgba(247, 141, 30, 0) 0%,
-        #f78d1e 100%
-      );
+      background: linear-gradient(135deg, #f78d1e, #f78d1e33);
+
       mix-blend-mode: overlay;
       opacity: 0;
       transition: opacity 0.5s;
-      z-index: 1;
+      z-index: 2;
     }
 
     &--highlight::before {
@@ -243,12 +236,12 @@
           opacity: 1;
         }
 
-        &::after {
-          background-color: var(--color-accent);
-        }
-
         img {
           transform: scale(1.05);
+        }
+
+        picture::after {
+          opacity: 0.7;
         }
       }
     }
@@ -273,11 +266,18 @@
         height: 50%;
         background: linear-gradient(
           0deg,
-          #313434 0%,
-          rgba(49, 52, 52, 0.74) 50%,
-          rgba(49, 52, 52, 0) 100%
+          #202020 0%,
+          rgba(32, 32, 32, 0.74) 50%,
+          rgba(32, 32, 32, 0) 100%
         );
-        mix-blend-mode: multiply;
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: 3;
+
+        @include md {
+          opacity: 1;
+          height: 60%;
+        }
       }
     }
 
@@ -294,9 +294,9 @@
       content: '';
       position: absolute;
       inset: auto 0 0 0;
-      display: none;
+      display: block;
       height: 12px;
-      z-index: 3;
+      z-index: 4;
       background: linear-gradient(
         90deg,
         #ff8200 0%,
@@ -308,7 +308,6 @@
       opacity: 0.76;
 
       @include md {
-        display: block;
         height: 8px;
       }
     }
