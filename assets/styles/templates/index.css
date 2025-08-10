@@ -598,7 +598,6 @@ button {
   font-weight: 600;
   font-size: 18px;
   line-height: 1em;
-  letter-spacing: 0%;
   text-align: center;
   text-transform: uppercase;
   color: var(--color-accent);
@@ -613,6 +612,8 @@ button {
 @media (max-width: 768px) {
   .header-nav-link {
     color: var(--color-primary-light);
+    font-size: 32px;
+    font-weight: 800;
   }
 }
 @media (min-width: 1921px) {
