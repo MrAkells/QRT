@@ -96,7 +96,19 @@
     z-index: 1;
   }
 
-  &:hover {
+  @media (hover: hover) {
+    &:hover {
+      &::before {
+        left: 125%;
+      }
+
+      &::after {
+        opacity: 0.3;
+      }
+    }
+  }
+
+  &.highlight {
     &::before {
       left: 125%;
     }

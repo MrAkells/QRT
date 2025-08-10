@@ -1960,10 +1960,18 @@ button {
   transition: opacity 0.4s;
   z-index: 1;
 }
-.feature:hover::before {
+@media (hover: hover) {
+  .feature:hover::before {
+    left: 125%;
+  }
+  .feature:hover::after {
+    opacity: 0.3;
+  }
+}
+.feature.highlight::before {
   left: 125%;
 }
-.feature:hover::after {
+.feature.highlight::after {
   opacity: 0.3;
 }
 @media (max-width: 768px) {

@@ -128,6 +128,8 @@ function staggerReveal(containerSelector, itemSelector, options = {}) {
 
   gsap.set(items, { opacity: 0, y: 60 });
 
+  const delay = options.stagger || 0.2;
+
   ScrollTrigger.create({
     trigger: container,
     start: options.start || 'top 80%',
@@ -138,14 +140,30 @@ function staggerReveal(containerSelector, itemSelector, options = {}) {
         y: 0,
         duration: options.duration || 0.6,
         ease: options.ease || 'power2.out',
-        stagger: options.stagger || 0.2,
+        stagger: {
+          each: options.stagger || 0.2,
+          onComplete() {
+            if (typeof options.onReveal === 'function') {
+              options.onReveal(this.targets()[0]);
+            }
+          },
+        },
       });
     },
   });
 }
 
 staggerReveal('.counters-wrap', '[data-stairs]');
-staggerReveal('.why-us-list', '[data-stairs]');
+
+const isMobile = window.innerWidth <= 768;
+if (isMobile) {
+  staggerReveal('.why-us-list', '[data-stairs]', {
+    onReveal: (item) =>
+      item.querySelector('.feature').classList.add('highlight'),
+  });
+} else {
+  staggerReveal('.why-us-list', '[data-stairs]');
+}
 
 // ============================
 // Image Reveal with Slide Cover
